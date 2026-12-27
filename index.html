@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0d2836">
+<meta name="description" content="A paper-cut puzzle harbour. Ring the tide bells to bring every sail home.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' 'unsafe-inline' file:; img-src data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Bellwake · A tide puzzle</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="world" aria-hidden="true"></div>
+<main id="harbour">
+  <header>
+    <h1>Bellwake</h1>
+    <nav aria-label="Harbour controls">
+      <button id="charts" title="Charts (M)" aria-label="Choose a chart"><span data-icon="map"></span><span>Charts</span></button>
+      <button id="help" title="How to play (?)" aria-label="How to play"><span data-icon="help"></span></button>
+      <button id="sound" title="Sound (S)" aria-label="Sound" aria-pressed="true"><span data-icon="sound"></span></button>
+    </nav>
+  </header>
+  <section id="brief" aria-label="Current chart">
+    <div class="kicker"><span id="number"></span><i></i><span id="best"></span></div>
+    <h2 id="name"></h2>
+    <p id="story"></p>
+    <p id="lesson"></p>
+    <p id="goal">Match every sail to its dock.</p>
+  </section>
+  <div id="quay" aria-label="Lights on shore"></div>
+  <section id="stage" aria-label="Play area">
+    <div id="atlas">
+      <div id="paper" aria-hidden="true"></div>
+      <svg id="current" aria-hidden="true" viewBox="0 0 600 600"></svg>
+      <div id="bells" role="group" aria-label="Ring a tide bell"></div>
+      <svg id="fleet" aria-hidden="true" viewBox="0 0 600 600"></svg>
+      <div id="gust" aria-hidden="true"></div>
+    </div>
+    <div id="meter"><span><b id="rings">0</b> rings</span><span id="stars"></span><span><span data-icon="star"></span> Par <b id="par">2</b></span></div>
+  </section>
+  <aside id="tools" aria-label="Move controls">
+    <button id="undo" title="Undo (Z)"><span data-icon="undo"></span>Undo</button>
+    <button id="reset" title="Restart this chart (R)"><span data-icon="reset"></span>Reset</button>
+    <button id="hint" title="Show one move (H)"><span data-icon="hint"></span>Hint</button>
+  </aside>
+  <div class="notice" id="notice" aria-live="polite"></div>
+  <div class="sr" id="readout" aria-live="polite"></div>
+  <section id="finish" aria-label="Chart complete" hidden>
+    <p class="kicker" id="award"></p><h2 id="result"></h2>
+    <p id="score"></p>
+    <div><button id="again"><span data-icon="reset"></span>Replay</button><button id="next">Next chart</button></div>
+  </section>
+</main>
+<dialog id="modal" aria-labelledby="dialogTitle">
+  <div class="head"><h2 id="dialogTitle"></h2><button id="close" aria-label="Close"><span data-icon="close"></span></button></div>
+  <div id="inside"></div>
+</dialog>
+<noscript>Enable JavaScript to play Bellwake.</noscript>
+<script src="rules.js"></script>
+<script src="art.js"></script>
+<script src="play.js"></script>
+</body>
+</html>
